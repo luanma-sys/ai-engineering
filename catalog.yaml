@@ -1,0 +1,199 @@
+assess-reusability:
+  path: ai/knowledge-contribution/assess-reusability/SKILL.md
+  kind: skill
+aws-ai-dlc:
+  path: ai/development-methodologies/document-driven/aws-ai-dlc/README.md
+  kind: methodology
+bootstrap:
+  path: ai/project-onboarding/bootstrap/SKILL.md
+  kind: skill
+  requires: [inspect-project, recommend]
+check-knowledge-drift:
+  path: ai/project-knowledge/check-knowledge-drift/SKILL.md
+  kind: skill
+code-review:
+  path: ai/third-party/matt-pocock/skills/engineering/code-review/SKILL.md
+  kind: skill
+code-layering:
+  path: engineering/architecture/code/layering.md
+  kind: guideline
+compare-knowledge:
+  path: ai/knowledge-contribution/compare-knowledge/SKILL.md
+  kind: skill
+completion:
+  path: engineering/quality/completion-gate.md
+  kind: standard
+connect:
+  path: ai/knowledge-bases/connect/SKILL.md
+  kind: skill
+  requires: [provider-policy]
+contribute:
+  path: ai/knowledge-contribution/contribute/SKILL.md
+  kind: skill
+  requires: [assess-reusability, compare-knowledge, generalize]
+create-knowledge:
+  path: ai/knowledge-contribution/create-knowledge/SKILL.md
+  kind: skill
+  requires: [contribute]
+deep-review-and-extract:
+  path: ai/project-retrospective/deep-review-and-extract/SKILL.md
+  kind: skill
+  requires: [project-candidate]
+discover-and-extract:
+  path: ai/project-retrospective/discover-and-extract/SKILL.md
+  kind: skill
+  requires: [deep-review-and-extract]
+domain-modeling:
+  path: ai/third-party/matt-pocock/skills/engineering/domain-modeling/SKILL.md
+  kind: skill
+document-repositories:
+  path: engineering/architecture/project-organization/document-repositories.md
+  kind: guideline
+explain-module:
+  path: ai/project-retrospective/explain-module/SKILL.md
+  kind: skill
+extract-from-project:
+  path: ai/knowledge-contribution/extract-from-project/SKILL.md
+  kind: skill
+  requires: [contribute]
+generalize:
+  path: ai/knowledge-contribution/generalize/SKILL.md
+  kind: skill
+go:
+  path: engineering/coding-style/languages/go.md
+  kind: standard
+  recommends: [completion]
+grill-me:
+  path: ai/third-party/matt-pocock/skills/productivity/grill-me/SKILL.md
+  kind: skill
+  requires: [grilling]
+grill-with-docs:
+  path: ai/third-party/matt-pocock/skills/engineering/grill-with-docs/SKILL.md
+  kind: skill
+  requires: [grilling, domain-modeling]
+grilling:
+  path: ai/third-party/matt-pocock/skills/productivity/grilling/SKILL.md
+  kind: skill
+http-api:
+  path: engineering/contracts/http-api.md
+  kind: standard
+  recommends: [completion]
+implement:
+  path: ai/third-party/matt-pocock/skills/engineering/implement/SKILL.md
+  kind: skill
+  requires: [tdd, code-review]
+implement-spec:
+  path: ai/third-party/matt-pocock/skills/engineering/implement-spec/SKILL.md
+  kind: skill
+  requires: [implement]
+import-external:
+  path: ai/knowledge-contribution/import-external/SKILL.md
+  kind: skill
+  requires: [contribute]
+inspect-project:
+  path: ai/skills/inspect-project/SKILL.md
+  kind: skill
+kiro-spec:
+  path: ai/development-methodologies/document-driven/kiro-spec/README.md
+  kind: methodology
+map-module:
+  path: ai/project-retrospective/map-module/SKILL.md
+  kind: skill
+matt-pocock:
+  path: ai/development-methodologies/document-driven/matt-pocock/README.md
+  kind: methodology
+  requires: [grill-me, grill-with-docs, wayfinder, to-spec, to-tickets, implement-spec]
+module-boundaries:
+  path: engineering/architecture/code/public-surface.md
+  kind: standard
+  recommends: [completion]
+monorepo:
+  path: engineering/architecture/project-organization/monorepo.md
+  kind: guideline
+mysql:
+  path: engineering/database/mysql.md
+  kind: standard
+  recommends: [completion]
+prepare-release:
+  path: ai/repository-maintenance/prepare-release/SKILL.md
+  kind: skill
+  requires: [validate-repository]
+project-boundaries:
+  path: engineering/architecture/project-organization/project-boundaries.md
+  kind: guideline
+project-candidate:
+  path: ai/project-knowledge/project-candidate.template.md
+  kind: template
+protobuf:
+  path: engineering/contracts/protobuf.md
+  kind: standard
+  recommends: [completion]
+provider-policy:
+  path: ai/knowledge-bases/selection-guide.md
+  kind: guideline
+recommend:
+  path: ai/project-onboarding/recommend/SKILL.md
+  kind: skill
+reconcile-knowledge:
+  path: ai/project-knowledge/reconcile-knowledge/SKILL.md
+  kind: skill
+  requires: [check-knowledge-drift]
+review-module:
+  path: ai/project-retrospective/review-module/SKILL.md
+  kind: skill
+review-dependencies:
+  path: ai/architecture-review/review-dependencies/SKILL.md
+  kind: skill
+  requires: [map-module, code-layering]
+review-directory-structure:
+  path: ai/architecture-review/review-directory-structure/SKILL.md
+  kind: skill
+  requires: [inspect-project, screaming-architecture]
+review-module-boundaries:
+  path: ai/architecture-review/review-module-boundaries/SKILL.md
+  kind: skill
+  requires: [map-module, module-boundaries]
+screaming-architecture:
+  path: engineering/architecture/principles/screaming-architecture.md
+  kind: standard
+setup-matt-pocock-skills:
+  path: ai/third-party/matt-pocock/skills/engineering/setup-matt-pocock-skills/SKILL.md
+  kind: skill
+sync:
+  path: ai/repository-maintenance/sync/SKILL.md
+  kind: skill
+tdd:
+  path: ai/third-party/matt-pocock/skills/engineering/tdd/SKILL.md
+  kind: skill
+testing:
+  path: engineering/testing/common.md
+  kind: standard
+  recommends: [completion]
+to-spec:
+  path: ai/third-party/matt-pocock/skills/engineering/to-spec/SKILL.md
+  kind: skill
+  requires: [setup-matt-pocock-skills]
+to-tickets:
+  path: ai/third-party/matt-pocock/skills/engineering/to-tickets/SKILL.md
+  kind: skill
+  requires: [setup-matt-pocock-skills]
+typescript:
+  path: engineering/coding-style/languages/typescript.md
+  kind: standard
+  recommends: [completion]
+update-knowledge:
+  path: ai/knowledge-contribution/update-knowledge/SKILL.md
+  kind: skill
+  requires: [contribute]
+update-upstream:
+  path: ai/repository-maintenance/update-upstream/SKILL.md
+  kind: skill
+  requires: [validate-repository]
+validate-repository:
+  path: ai/repository-maintenance/validate-repository/SKILL.md
+  kind: skill
+  recommends: [review-directory-structure]
+wayfinder:
+  path: ai/third-party/matt-pocock/skills/engineering/wayfinder/SKILL.md
+  kind: skill
+  requires: [grilling, setup-matt-pocock-skills]

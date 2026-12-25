@@ -1,0 +1,44 @@
+schema-version: 1
+storage:
+  mode: snapshot
+agents: [codex, cursor]
+sources:
+  - id: common
+    version: 0.1.0-dev
+    repository: https://github.com/luanma-sys/ai-engineering.git
+    priority: 100
+modules: [common:completion, common:provider-policy]
+scopes:
+  - path: server/
+    standards: [common:go, common:http-api]
+  - path: web/
+    standards: [common:typescript, common:http-api]
+ai:
+  default-methodology: common:kiro-spec
+  skills-mode: on-demand
+  project-knowledge:
+    enabled: false
+  knowledge-bases:
+    - id: docs
+      transport: filesystem
+      deployment: local
+      network: local
+      profile: project-docs
+      use-for: [glossary]
+    - id: graph
+      transport: mcp
+      deployment: local
+      network: local
+      profile: local-codegraph
+      use-for: [calls]
+    - id: external
+      transport: http
+      deployment: remote
+      network: external
+      profile: public-reference
+      use-for: [calls, public-docs]
+      permissions:
+        read: true
+        write: false
+        send-source-code: false
+        send-private-project-data: false

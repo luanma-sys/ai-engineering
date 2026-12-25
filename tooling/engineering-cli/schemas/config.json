@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema-version": {
+      "const": 1
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "snapshot",
+            "shared"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "codex",
+          "cursor",
+          "claude-code",
+          "chatgpt",
+          "kiro",
+          "gemini-cli"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "engineering",
+              "markdown",
+              "skills",
+              "workflow"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "standards": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "path",
+          "standards"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "ai": {
+      "type": "object",
+      "properties": {
+        "default-methodology": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$"
+        },
+        "skills-mode": {
+          "enum": [
+            "on-demand",
+            "project",
+            "global"
+          ]
+        },
+        "project-knowledge": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "root": {
+              "type": "string",
+              "minLength": 1
+            },
+            "glossary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "decisions": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false
+        },
+        "knowledge-bases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "transport": {
+                "enum": [
+                  "filesystem",
+                  "mcp",
+                  "http"
+                ]
+              },
+              "deployment": {
+                "enum": [
+                  "local",
+                  "remote"
+                ]
+              },
+              "network": {
+                "enum": [
+                  "local",
+                  "internal",
+                  "external"
+                ]
+              },
+              "profile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "use-for": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "permissions": {
+                "type": "object",
+                "properties": {
+                  "read": {
+                    "type": "boolean"
+                  },
+                  "write": {
+                    "type": "boolean"
+                  },
+                  "send-source-code": {
+                    "type": "boolean"
+                  },
+                  "send-private-project-data": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "transport",
+              "deployment",
+              "network",
+              "profile",
+              "use-for"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema-version",
+    "storage",
+    "sources"
+  ],
+  "additionalProperties": false
+}

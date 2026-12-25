@@ -1,0 +1,3 @@
+# Project engineering guidance
+
+Read .engineering/config.yaml and .engineering/lock.yaml. Resolve modules by scope, including parent scopes. Read the selected files under .engineering/sources. Use the adopted checks for implementation and review. Report unavailable files and missing evidence. Keep project knowledge temporary unless explicitly enabled. Check provider permissions for every query.
